@@ -1,0 +1,81 @@
+﻿@* @using Microsoft.AspNetCore.Identity
+
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager *@
+@* 
+<ul class="navbar-nav">
+    @if (SignInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <a id="manage" class="nav-link "   asp-controller="Product" asp-action="Index" title="Manage">Hello @UserManager.GetUserName(User)!</a>
+        </li>
+        <li class="nav-item">
+            <form method="post" class="form-inline"  asp-controller="Account" asp-action="Logout">
+                <button type="submit" class="nav-link btn btn-link   border-0">Logout</button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link  " id="register"   asp-controller="Account" asp-action="Register">Register</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link  " id="login"   asp-controller="Account" asp-action="Login">Login</a>
+        </li>
+    }
+</ul> *@
+@* <li class="nav-item">
+    <a class="nav-link  " id="login" asp-controller="Account" asp-action="Logout">Logout</a>
+</li> *@
+
+
+@* <li class="nav-item">
+    <a class="nav-link  " id="register" asp-controller="Account" asp-action="Register">Register</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link  " id="login" asp-controller="Account" asp-action="Login">Login</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="#" onclick="logout()">Logout</a>
+</li> *@
+<li class="nav-item" id="welcomeUser" style="display:none;">
+    <span class="nav-link" id="userText">Hi User</span>
+</li>
+
+<li class="nav-item" id="registerLink">
+    <a class="nav-link" asp-controller="Account" asp-action="Register">Register</a>
+</li>
+
+<li class="nav-item" id="loginLink">
+    <a class="nav-link" asp-controller="Account" asp-action="Login">Login</a>
+</li>
+
+<li class="nav-item" id="logoutLink" style="display:none;">
+    <a class="nav-link" href="#" onclick="logout()">Logout</a>
+</li>
+
+@* <script>
+        $(document).ready(function () {
+        updateNavbar();
+    });
+        function updateNavbar() {
+        var token = localStorage.getItem("token");
+
+        if (token) {
+            // user is logged in
+            $("#welcomeUser").show();
+            $("#logoutLink").show();
+
+            $("#loginLink").hide();
+            $("#registerLink").hide();
+        } else {
+            // user is NOT logged in
+            $("#welcomeUser").hide();
+            $("#logoutLink").hide();
+
+            $("#loginLink").show();
+            $("#registerLink").show();
+        }
+    }
+</script> *@

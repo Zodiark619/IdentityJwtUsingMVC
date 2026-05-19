@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\blablazorDataAccess\blablazorDataAccess.csproj" />
+    <ProjectReference Include="..\blablazorModels\blablazorModels.csproj" />
+    <ProjectReference Include="..\blablazorUtility\blablazorUtility.csproj" />
+  </ItemGroup>
+
+</Project>

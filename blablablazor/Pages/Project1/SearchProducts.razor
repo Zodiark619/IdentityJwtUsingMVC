@@ -1,0 +1,49 @@
+﻿@page "/p01searchproduct"
+@using MudBlazor
+@using blablablazor.Models
+@inject HttpClient Http
+ 
+
+<input type="text" @bind="_searchString" placeholder="Search products..." />
+
+<button @onclick="Search">
+    Search
+</button>
+<MudTable Items="_products" Hover="true"   Loading="@_loading" LoadingProgressColor="Color.Info">
+    <HeaderContent>
+        <MudTh>product name</MudTh>
+        <MudTh>unit price</MudTh>
+        <MudTh>category name</MudTh>
+    </HeaderContent>
+    <RowTemplate>
+        <MudTd DataLabel="product name">@context.ProductName</MudTd>
+        <MudTd DataLabel="unit price">@context.UnitPrice</MudTd>
+        <MudTd DataLabel="category name">@context.Category?.CategoryName</MudTd>
+    </RowTemplate>
+</MudTable>
+@code {
+    private List<Product> _products = new();
+    private string _searchString = "";
+    private bool _loading;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadProducts();
+    }
+
+    private async Task LoadProducts()
+    {
+        _loading = true;
+         
+        _products = await Http.GetFromJsonAsync<List<Product>>(
+            $"https://localhost:7145/api/product?query={_searchString}")
+            ?? new();
+
+        _loading = false;
+    }
+
+    private async Task Search()
+    {
+        await LoadProducts();
+    }
+}
